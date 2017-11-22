@@ -1,0 +1,9 @@
+> CREATE TABLE IF NOT EXISTS document (
+> 	_id SERIAL NOT NULL,
+> 	text_id TEXT UNIQUE NOT NULL,
+> 	length DOUBLE PRECISION NOT NULL,
+> 	parent_doc INTEGER,
+> 	"type" SMALLINT NOT NULL DEFAULT 1,
+
+> 	PRIMARY KEY (_id)
+> );
