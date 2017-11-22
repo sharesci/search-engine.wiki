@@ -1,4 +1,5 @@
-```CREATE TABLE IF NOT EXISTS document (
+```
+CREATE TABLE IF NOT EXISTS document (
  	_id SERIAL NOT NULL,
  	text_id TEXT UNIQUE NOT NULL,
  	length DOUBLE PRECISION NOT NULL,
@@ -44,4 +45,5 @@ CREATE TYPE public_user_info AS (username CITEXT,
 	firstname CITEXT,
 	lastname CITEXT,
 	institution CITEXT,
-	self_bio TEXT); ```
+	self_bio TEXT); 
+```
