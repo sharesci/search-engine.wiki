@@ -41,9 +41,4 @@ CREATE TABLE IF NOT EXISTS idf (
 	df BIGINT NOT NULL
 );
 
-CREATE TYPE public_user_info AS (username CITEXT,
-	firstname CITEXT,
-	lastname CITEXT,
-	institution CITEXT,
-	self_bio TEXT); 
 ```
