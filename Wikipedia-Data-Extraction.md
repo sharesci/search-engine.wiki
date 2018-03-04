@@ -18,7 +18,7 @@ The plain text articles would then be fed into the bigram_indexer.py script in o
 
 This script can be executed multiple times over different directories.  In this case, it would be ~/all_pages/files_0 ... files_n.  In order to increase throughput, the use of GNU Parallel (https://www.gnu.org/software/parallel/) was used to execute the bigram_indexer script.
 
-    parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_# -m ~/page_mapping/wiki_mapping.csv ::: 1 2 3 4 5
+    parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_{} -m ~/page_mapping/wiki_mapping.csv ::: 0 1 2 3 4 
 
 This would start 5 processes that would each execute the bigram_indexer script.  Each execution points to a separate directory that holds the plain text Wikipedia articles.
 
