@@ -24,7 +24,7 @@ This would start 5 processes that would each execute the bigram_indexer script. 
 
 Note: when running this in SSH, in order to keep the processes running without an active connection, use the screen command as follows:
 
-   screen -d -m -L parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_{} -m ~/page_mapping/wiki_mapping.csv ::: 0 1 2 3 4 
+    screen -d -m -L parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_{} -m ~/page_mapping/wiki_mapping.csv ::: 0 1 2 3 4 
 
 The session will log the output of the script to a file and start the execution in a detached session.  Use the "screen -r" command to re-attach.
 
