@@ -20,7 +20,13 @@ This script can be executed multiple times over different directories.  In this 
 
     parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_{} -m ~/page_mapping/wiki_mapping.csv ::: 0 1 2 3 4 
 
-This would start 5 processes that would each execute the bigram_indexer script.  Each execution points to a separate directory that holds the plain text Wikipedia articles.
+This would start 5 processes that would each execute the bigram_indexer script.  Each execution points to a separate directory that holds the plain text Wikipedia articles.  
+
+Note: when running this in SSH, in order to keep the processes running without an active connection, use the screen command as follows:
+
+   screen -d -m -L parallel python3 bigram_indexer.py --new-docs --type 5 -d ~/all_wiki_pages/files_{} -m ~/page_mapping/wiki_mapping.csv ::: 0 1 2 3 4 
+
+The session will log the output of the script to a file and start the execution in a detached session.  Use the "screen -r" command to re-attach.
 
 ## Wikipedia Titles and URLs
 When users search for research papers the query terms used will also search across the indexed Wikipedia articles.  Once articles have been identified, the IDs of those articles pill point back to the document database, which in this case in MongoDB.  Using the modified Wikiforia utility, extraction of the Wikipedia article's title, URL, and ID will be stored in a JSON format within MongoDB.  This process is a little more straight forward and produces a single JSON file which will later be used for import.  To extract this data the following command will be executed:
