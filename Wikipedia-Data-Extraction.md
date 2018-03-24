@@ -50,6 +50,12 @@ Once the collection has been created the mongoimport utility can be used to read
     # Import Wikipedia URLs, titles, and IDs into MongoDB from Wikipedia page extraction (bz2)
     mongoimport --db sharesci --collection wiki --file wikiOutput.json
 
+For searching purposes, an index may be required on the id field.  One related application is for sorting output for incremental imports as well as direct searches through the engine.
+
+   > db.wiki.createIndex( {id: 1 });
+
+
+
 ## Mapping File
 In order to index data using the bigram_indexer script, a mapping file must be created.  This is created after the article titles, IDs, and URLs have been imported to MongoDB.  This mapping file essentially maps the internal MongoDB ID of the article to it's actual article ID.  The output is a CSV file in which the first item is the Mongo object ID and the second item is the document ID.  This can be done on either Wikipedia pages or research papers.  Use the following command to create the mapping file:
 
