@@ -8,7 +8,7 @@ To extract the data from the archive the following command was executed:
     # will later correspond to the wiki_maping.csv for the bigram_indexer
 
     java -jar Wikiforia.jar -index ../wikipages/enwiki-latest-pages-articles-multistream-index.txt.bz2 -pages 
-    ../wikipages/enwiki-latest-pages-articles-multistream.xml.bz2 --filesPerDir = 100000 --outputformat plain-text -o ../all_pages > pages.log
+    ../wikipages/enwiki-latest-pages-articles-multistream.xml.bz2 --filesPerDir = 100000 --output-format plain-text -o ../all_pages > pages.log
 
 This would take in the archive and index file, and for this particular case it was using plain-text.  The plain-text modifications would extract only the text from the articles and remove any other markdown that was not needed.  The output directory would create sub-directories that each would contain files that were named by the article's page ID.  At the time of this extraction there were about 7.2 million articles.  In order to manage the size of the batches which are imported into the indexing database, the filesPerDir will limit the number of files that will be processed at a time.
 
@@ -34,7 +34,7 @@ When users search for research papers the query terms used will also search acro
     # JSON extraction of Wikipedia pages.  The output argument points to a directory where a file
     # will be created that contains all of the article's title's, IDs, and URLs.  This file will
     # be used by mongoimport to insert all of this data into the wiki collection.
-    java -jar Wikiforia.jar -index ../wikipages/enwiki-latest-pages-articles-multistream-index.txt.bz2 -pages ../wikipages/enwiki-latest-pages-articles-multistream.xml.bz2 --outputformat json -o ../page_url_output
+    java -jar Wikiforia.jar -index ../wikipages/enwiki-latest-pages-articles-multistream-index.txt.bz2 -pages ../wikipages/enwiki-latest-pages-articles-multistream.xml.bz2 --output-format json -o ../page_url_output
 
 Notice that the outputformat has been changed to json instead of plain text.  This will tranform the ID, title, and URL into a JSON format.
 
