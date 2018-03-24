@@ -52,7 +52,7 @@ Once the collection has been created the mongoimport utility can be used to read
 
 For searching purposes, an index may be required on the id field.  One related application is for sorting output for incremental imports as well as direct searches through the engine.
 
-    > db.wiki.createIndex( {id: 1 });
+    > db.wiki.createIndex( {id: 1}, {unique: true} );
 
 
 
